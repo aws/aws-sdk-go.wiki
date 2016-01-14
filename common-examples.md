@@ -48,6 +48,42 @@ log.Println("Successfully tagged instance")
 
 You can add up to 10 tags to an instance. You can add them all in a single `CreateTags` operation.
 
+### Create Image Without Block Device
+
+Sometimes when you create a EC2 image you may want to explicitly not include certain block devices. To do this you can use the `NoDevice` parameter in `BlockDeviceMapping`. When this parameter is set to an empty string `""` the named device will not be mapped. It is important to note that `NoDevice` parameter is not compatible with any other field in BlockDeviceMapping other than `DeviceName` and the request will fail if other parameters are present.
+
+```go
+func main() {
+	svc := ec2.New(session.New())
+	opts := &ec2.CreateImageInput{
+		Description: aws.String("image description"),
+		InstanceId:  aws.String("i-abcdef12"),
+		Name:        aws.String("image name"),
+		BlockDeviceMappings: []*ec2.BlockDeviceMapping{
+			&ec2.BlockDeviceMapping{
+				DeviceName: aws.String("/dev/sda1"),
+				NoDevice:    aws.String(""),
+			},
+			&ec2.BlockDeviceMapping{
+				DeviceName: aws.String("/dev/sdb"),
+				NoDevice:    aws.String(""),
+			},
+			&ec2.BlockDeviceMapping{
+				DeviceName: aws.String("/dev/sdc"),
+				NoDevice:    aws.String(""),
+			},
+		},
+	}
+	resp, err := svc.CreateImage(opts)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fmt.Println("success", resp)
+}
+```
+
 ## Amazon S3
 
 ### List All Buckets
