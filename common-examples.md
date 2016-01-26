@@ -92,7 +92,7 @@ The following example uses the Amazon S3 `ListBuckets` operation to list all buc
 
 ```go
 svc := s3.New(session.New(&aws.Config{Region: aws.String("us-west-2")}))
-result,  err := svc.ListBuckets(&s3.ListBucketsInput{})
+result, err := svc.ListBuckets(&s3.ListBucketsInput{})
 if err != nil {
     log.Println("Failed to list buckets", err)
     return
@@ -100,7 +100,7 @@ if err != nil {
 
 log.Println("Buckets:")
 for _, bucket := range result.Buckets {
-    log.Printf("%s : %s\n", *bucket.Name, bucket.CreationDate)
+    log.Printf("%s : %s\n", aws.StringValue(bucket.Name), bucket.CreationDate)
 }
 ```
 
@@ -113,7 +113,7 @@ bucket := "myBucket"
 key := "TestFile.txt"
 
 svc := s3.New(session.New(&aws.Config{Region: aws.String("us-west-2")}))
-_, err := svc.CreateBucket(&s3.CreateBucketInput{
+result, err := svc.CreateBucket(&s3.CreateBucketInput{
     Bucket: &bucket,
 })
 if err != nil {
@@ -126,7 +126,7 @@ if err = svc.WaitUntilBucketExists(&s3.HeadBucketInput{Bucket: &bucket}); err !=
     return
 }
 
-_, err = svc.PutObject(&s3.PutObjectInput{
+uploadResult, err = svc.PutObject(&s3.PutObjectInput{
     Body:   strings.NewReader("Hello World!"),
     Bucket: &bucket,
     Key:    &key,
@@ -176,11 +176,9 @@ func main() {
     }()
     uploader := s3manager.NewUploader(session.New(&aws.Config{Region: aws.String("us-west-2")}))
     result, err := uploader.Upload(&s3manager.UploadInput{
-        Body:             reader,
-        Bucket:           aws.String("myBucket"),
-        Key:              aws.String("myKey"),
-        // Required if you are streaming gzip'd contents (see above)
-        ContentEncoding:  aws.String("gzip"),
+        Body:   reader,
+        Bucket: aws.String("myBucket"),
+        Key:    aws.String("myKey"),
     })
     if err != nil {
         log.Fatalln("Failed to upload", err)
