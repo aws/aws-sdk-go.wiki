@@ -52,6 +52,15 @@ As a best practice, AWS recommends that you specify credentials in the following
 
     This credentials file is the same one used by other SDKs and the AWS CLI. If you're already using a shared credentials file, you can use it for this purpose, too.
 
+  ```go
+sess := session.New(&aws.Config{                                                                                         
+    Region:      aws.String("us-west-2"),                                                                                  
+    Credentials: credentials.NewSharedCredentials("/path/to/credentials", "profilename"),                                      
+  })                                                                                                                       
+  conn := s3.New(sess)                                                                                                     
+  fmt.Println(conn.GetObject(&s3.GetObjectInput{Bucket: aws.String("bucketname"), Key: aws.String("testkey")})) 
+  ```
+
 3. Use environment variables.
 
     Setting environment variables is useful if you're doing development work on a machine other than an EC2 instance.
