@@ -53,9 +53,9 @@ As a best practice, AWS recommends that you specify credentials in the following
     This credentials file is the same one used by other SDKs and the AWS CLI. If you're already using a shared credentials file, you can use it for this purpose, too.
 
   ```go
-sess := session.New(&aws.Config{                                                                                         
-    Region:      aws.String("us-west-2"),                                                                                  
-    Credentials: credentials.NewSharedCredentials("/path/to/credentials", "profilename"),                                      
+  sess := session.New(&aws.Config{
+    Region:      aws.String("us-west-2"),
+    Credentials: credentials.NewSharedCredentials("/path/to/credentials", "profilename"),                             
   })                                                                                                                       
   conn := s3.New(sess)                                                                                                     
   fmt.Println(conn.GetObject(&s3.GetObjectInput{
