@@ -58,7 +58,10 @@ sess := session.New(&aws.Config{
     Credentials: credentials.NewSharedCredentials("/path/to/credentials", "profilename"),                                      
   })                                                                                                                       
   conn := s3.New(sess)                                                                                                     
-  fmt.Println(conn.GetObject(&s3.GetObjectInput{Bucket: aws.String("bucketname"), Key: aws.String("testkey")})) 
+  fmt.Println(conn.GetObject(&s3.GetObjectInput{
+    Bucket: aws.String("bucketname"), 
+    Key: aws.String("testkey"),
+  })) 
   ```
 
 3. Use environment variables.
