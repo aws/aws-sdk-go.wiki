@@ -124,7 +124,7 @@ You can also use the SDK to select a profile by specifying `os.Setenv("AWS_PROFI
 ```go
 sess := session.New(&aws.Config{
 	Region:      aws.String("us-west-2"),
-	Credentials: credentials.NewSharedCredentials("/path/to/credentials", "test-account"),
+	Credentials: credentials.NewSharedCredentials("", "test-account"),
 })
 ```
 
