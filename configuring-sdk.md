@@ -128,6 +128,12 @@ sess := session.New(&aws.Config{
 })
 ```
 
+In addition, checking if your credentials have been found is fairly easy. 
+```go
+_, err := sess.Config.Credentials.Get()
+```
+If `ChainProvider` is being used, set `CredentialsChainVerboseErrors` to `true` in the session config.
+
 **Note**: If you specify credentials in environment variables, the SDK will always use those credentials, no matter which profile you specify.
 
 ### Environment Variables
