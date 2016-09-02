@@ -4,6 +4,23 @@
 
 The AWS SDK for Go examples can help you write your own applications. The examples assume you have already set up and configured the SDK (that is, all required packages are imported and your credentials and region are set). For more information, see [Setting Up](setting-up) and [SDK Configuration](configuring-sdk).
 
+## Using Request `Context` with the SDK
+
+With Go 1.7 the [`context.Context`](https://golang.org/pkg/context/) type was added to [`http.Request`](https://golang.org/pkg/net/http/#Request). This this type provides a easy way to implement deadlines, and cancelations on requests.
+
+To use this pattern with the SDK all you need to do is call the `WithContext` on the `HTTPRequest` field of the SDK's `request.Request` type. The following example does this with a timeout on a SQS ReceiveMessage API call.
+
+```go
+ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+defer cancel()
+
+// SQS ReceiveMessage
+params := &sqs.ReceiveMessageInput{ ... }
+req, resp := s.ReceiveMessageRequest(params)
+req.HTTPRequest = req.HTTPRequest.WithContext(ctx)
+err := req.Send()
+```
+
 ## Amazon EC2
 
 ### Create an Instance with Tags
